@@ -1,0 +1,14 @@
+server:
+  port: "${SPRING_PORT}"
+spring:
+  config:
+    import: "optional:file:.env[.properties]"
+  application:
+    name: as-lab3-api
+  datasource:
+    url: "${SPRING_DATASOURCE_URL}"
+    username: "${SPRING_DATASOURCE_USERNAME}"
+    password: "${SPRING_DATASOURCE_PASSWORD}"
+  jpa:
+    hibernate:
+      ddl-auto: "update"
