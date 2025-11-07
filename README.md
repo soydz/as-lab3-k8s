@@ -1,0 +1,107 @@
+# API de Gestión de Vuelos
+
+Esta es una API RESTful simple desarrollada con **Spring Boot** para la gestión de vuelos. Permite realizar operaciones CRUD sobre vuelos, incluyendo la creación, obtención, actualización y eliminación de vuelos. También cuenta con un endpoint especial para obtener el vuelo con la mejor calificación de pasajeros.
+
+## Endpoints
+
+### 1. **Crear un vuelo**
+
+**Método**: `POST`
+**Ruta**: `/save`
+**Descripción**: Crea un nuevo vuelo.
+**Cuerpo de la solicitud** (JSON):
+
+
+### 2. **Obtener todos los vuelos**
+
+**Método**: `GET`
+**Ruta**: `/`
+**Descripción**: Obtiene todos los vuelos almacenados.
+**Respuesta**:
+
+### 3. **Obtener vuelo por ID**
+
+**Método**: `GET`
+**Ruta**: `/{id}`
+**Descripción**: Obtiene un vuelo por su ID.
+**Respuesta**:
+
+### 4. **Actualizar un vuelo**
+
+**Método**: `PUT`
+**Ruta**: `/`
+**Descripción**: Actualiza la información de un vuelo existente.
+**Cuerpo de la solicitud** (JSON):
+
+### 5. **Eliminar vuelo por ID**
+
+**Método**: `DELETE`
+**Ruta**: `/{id}`
+**Descripción**: Elimina un vuelo por su ID.
+**Respuesta**:
+
+* **Código 204**: No Content, si la eliminación es exitosa.
+* **Código 404**: Not Found, si el vuelo no existe.
+
+### 6. **Obtener el vuelo con la mejor calificación de pasajeros**
+
+**Método**: `GET`
+**Ruta**: `/bestFlight`
+**Descripción**: Obtiene el vuelo con la mejor calificación de pasajeros.
+**Respuesta**:
+
+## Excepciones
+
+### **InvalidPassengerRatingException**
+
+Si el rating del pasajero es menor a 1 o mayor a 5, se lanzará esta excepción con el siguiente mensaje:
+
+```json
+{
+  "message": "Rating invalido"
+}
+```
+
+### **DataNotFoundException**
+
+Si no se encuentra un vuelo con el ID solicitado, se lanzará esta excepción con el siguiente mensaje:
+
+```json
+{
+  "message": "Vuelo no encontrado"
+}
+```
+
+## Swagger UI
+
+**Swagger** proporciona una interfaz interactiva para explorar y probar la API. Una vez que la aplicación esté en funcionamiento, puedes acceder a la documentación interactiva de Swagger en:
+
+[http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+
+En esta página podrás ver todos los endpoints disponibles, enviar solicitudes y ver las respuestas de la API de forma sencilla.
+
+### Imágenes de la interfaz de Swagger
+
+![Swagger UI](docs/images/swagger_1.png)
+![Swagger UI](docs/images/swagger_2.png)
+![Swagger UI](docs/images/swagger_3.png)
+
+---
+
+## Integración con ArgoCD - Despliegue GitOps
+
+En este proyecto, se ha integrado **ArgoCD** como herramienta de despliegue continuo (CD) utilizando la estrategia **GitOps**. Esta estrategia permite gestionar los despliegues de aplicaciones en Kubernetes directamente desde un repositorio Git, lo que facilita el control de versiones y la automatización de las implementaciones.
+
+### **¿Qué es ArgoCD?**
+
+[ArgoCD](https://argoproj.github.io/argo-cd/) es una herramienta de entrega continua declarativa y GitOps para Kubernetes. ArgoCD permite gestionar los despliegues de aplicaciones directamente desde un repositorio Git, facilitando la automatización del ciclo de vida de las aplicaciones en Kubernetes.
+
+Una vez que ArgoCD está configurado, cualquier cambio realizado en los manifiestos de Kubernetes dentro del repositorio Git se reflejará en el clúster de Kubernetes de forma automática, lo que permite aplicar el modelo GitOps.
+
+### Imágenes de la Configuración y Despliegue
+![ArgoCD](docs/images/argocd_1.png)
+![ArgoCD](docs/images/argocd_2.png)
+![ArgoCD](docs/images/argocd_3.png)
+
+
+
