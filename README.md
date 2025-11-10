@@ -103,5 +103,26 @@ Una vez que ArgoCD está configurado, cualquier cambio realizado en los manifies
 ![ArgoCD](docs/images/argocd_2.png)
 ![ArgoCD](docs/images/argocd_3.png)
 
+---
+
+## Monitoreo y Visualización de Métricas
+Prometheus y Grafana son dos de las herramientas más populares y poderosas para monitoreo y visualización de métricas en sistemas distribuidos
+
+### ¿Qué es Prometheus?
+
+**Prometheus** es una herramienta de monitoreo y alertas de código abierto que recolecta métricas en tiempo real. Utiliza un modelo de datos basado en series de tiempo y un lenguaje de consulta (PromQL) para analizar y visualizar las métricas de aplicaciones e infraestructura, siendo especialmente útil en entornos de Kubernetes.
 
 
+### Imágenes de la interfaz de Prometheus
+![Prometheus UI](docs/images/prometheus_1.png)
+![Prometheus UI](docs/images/prometheus_2.png)
+![Prometheus UI](docs/images/prometheus_3.png)
+
+### ¿Qué es Grafana?
+**Grafana** es una herramienta de código abierto para la visualización y análisis de métricas en tiempo real. Se utiliza principalmente para crear dashboards interactivos y visualizaciones de datos provenientes de diferentes fuentes, como bases de datos, aplicaciones o sistemas de monitoreo como **Prometheus**. Grafana permite a los usuarios crear gráficos, paneles y alertas personalizadas para monitorear el rendimiento de aplicaciones, infraestructuras y servicios, facilitando la toma de decisiones informadas a partir de los datos.
+
+
+### Imágenes de la Configuración y Uso
+![Grafana UI](docs/images/grafana_1.png)
+![Grafana UI](docs/images/grafana_2.png)
+![Grafana UI](docs/images/grafana_3.png)

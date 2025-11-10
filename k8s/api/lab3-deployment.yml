@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: lab3-app
+  name: lab3
 spec:
   replicas: 2
   selector:
@@ -11,9 +11,13 @@ spec:
     metadata:
       labels:
         app: lab3
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8089"
+        prometheus.io/path: "/actuator/prometheus"
     spec:
       containers:
-        - name: lab3-app
+        - name: lab3
           image: lab3:latest
           imagePullPolicy: Never
           ports:
@@ -40,10 +44,13 @@ apiVersion: v1
 kind: Service
 metadata:
   name: lab3-service
+  labels:
+    app: lab3
 spec:
   ports:
-    - port: 8089
+    - protocol: TCP
+      name: http-traffic
+      port: 8089
       targetPort: 8089
   selector:
     app: lab3
-  type: LoadBalancer
