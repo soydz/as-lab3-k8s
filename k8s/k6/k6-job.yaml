@@ -1,0 +1,49 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-load-test
+  namespace: default
+  labels:
+    app: k6
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: k6
+    spec:
+      containers:
+        - name: k6
+          image: grafana/k6:0.53.0
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "🚀 Iniciando prueba de carga..."
+              echo "   VUS: $${VUS:-20}"
+              echo "   Duración: $${DURATION:-2m}"
+              echo "   Target: $TARGET_URL"
+              echo "----------------------------------------"
+              k6 run /test/load-test.js
+          env:
+            - name: VUS
+              value: "30"
+            - name: DURATION
+              value: "3m"
+            - name: TARGET_URL
+              value: "http://lab3-service.default.svc.cluster.local:8089"
+          volumeMounts:
+            - name: k6-script
+              mountPath: /test
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: k6-script
+          configMap:
+            name: k6-test
+      restartPolicy: Never

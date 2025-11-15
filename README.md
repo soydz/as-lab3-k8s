@@ -126,3 +126,40 @@ Prometheus y Grafana son dos de las herramientas más populares y poderosas para
 ![Grafana UI](docs/images/grafana_1.png)
 ![Grafana UI](docs/images/grafana_2.png)
 ![Grafana UI](docs/images/grafana_3.png)
+
+
+### ¿Qué es K6?
+**k6** es una herramienta de código abierto diseñada para realizar pruebas de carga y rendimiento de aplicaciones web. Permite simular miles de usuarios virtuales (VUs) para probar el comportamiento de tu aplicación bajo diferentes condiciones de tráfico. k6 es fácil de usar, con una API basada en JavaScript, y proporciona métricas detalladas sobre el rendimiento de la aplicación, como tiempos de respuesta, tasas de error y mucho más. Ideal para integrar en procesos de integración continua (CI) y para realizar pruebas de estrés y carga en entornos de desarrollo y producción.
+
+### Imágenes de k6
+Script que define el test
+![K6 Script](docs/images/k6_1.png)
+
+### 
+![Grafana UI](docs/images/k6_2.png)
+![Grafana UI](docs/images/k6_3.png)
+
+### Salida del script
+![Salida Script](docs/images/k6_4.png)
+
+### Pruebas de alta carga
+Script
+![k6 Script](docs/images/k6_stress_test.png)
+
+---
+#### 2 replicas
+![Grafana UI](docs/images/k6_2pods_1.png)
+![Grafana UI](docs/images/k6_2pods_2.png)
+![Salida Script](docs/images/k6_2pods_3.png)
+
+---
+#### 3 replicas
+![Grafana UI](docs/images/k6_3pods_1.png)
+![Grafana UI](docs/images/k6_3pods_2.png)
+![Salida Script](docs/images/k6_3pods_3.png)
+
+---
+#### 5 replicas
+![Grafana UI](docs/images/k6_5pods_1.png)
+![Grafana UI](docs/images/k6_5pods_2.png)
+![Salida Script](docs/images/k6_5pods_3.png)
